@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>List of Products</title>
+  <link rel="stylesheet" th:href="@{/css/list.css}">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+</head>
+<body>
+<h2>List of Products</h2>
+
+<div class="top-left">
+  <a th:href="@{/products/add}">Add products</a>
+</div>
+
+<div class="top-right">
+  <form th:action="@{/products}" method="get">
+    <input type="text" name="keyword" placeholder="Search by category" th:value="${keyword}">
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<p th:if="${products != null}" style="text-align: center; margin-bottom: 20px;">
+  <span th:text="${products.size()} + ' result(s) found.'"></span>
+</p>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Actions</th>
+  </tr>
+  <tr th:if="${products == null or #lists.isEmpty(products)}">
+    <td colspan="6" style="text-align:center;">No products found.</td>
+  </tr>
+  <tr th:each="product : ${products}">
+    <td th:text="${product.id}"></td>
+    <td th:text="${product.name}"></td>
+    <td th:text="${product.category}"></td>
+    <td th:text="${product.price}"></td>
+    <td th:text="${product.quantity}"></td>
+    <td>
+      <a th:href="@{'/products/edit/' + ${product.id}}"><i class="fi fi-rr-pencil"></i></a>
+      <a th:href="@{'/products/delete/' + ${product.id}}"><i class="fi fi-rr-trash"></i></a>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

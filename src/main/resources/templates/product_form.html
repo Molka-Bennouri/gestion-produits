@@ -20,8 +20,8 @@
         </div>
 
         <div class="form-body">
-            <form th:action="@{${#strings.isEmpty(product.id) ? '/products/add' : '/products/edit/' + ${product.id}}}" method="post" th:object="${product}">
-                <div class="form-grid">
+            <form th:action="${product.id} == null ? @{/products/add} : @{/products/edit/{id}(id=${product.id})}" method="post" th:object="${product}">
+            <div class="form-grid">
                     <div class="form-group float-label">
                         <input type="text" th:field="*{name}" class="form-control" placeholder=" " required>
                         <label>Product Name</label>
